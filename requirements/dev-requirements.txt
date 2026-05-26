@@ -1,4 +1,7 @@
 -r extra-ml-requirements.txt
 -r test-requirements.txt
 -r lint-requirements.txt
--r doc-requirements.txt
+# NOTE: Docs dependencies are intentionally excluded from this combined set because
+# doc-min pins jinja2==3.0.3 while extra-ml includes semantic-kernel (jinja2>=3.1).
+# Install docs deps separately in a docs-focused environment:
+#   pip install -r requirements/doc-requirements.txt

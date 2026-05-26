@@ -358,9 +358,17 @@ If you plan on doing development and testing, you will also need to
 install the following into the conda environment:
 
 ```bash
-pip install -r requirements/dev-requirements.txt
+# Install core dev dependencies (Python contributor setup):
+pip install -r requirements/lint-requirements.txt
+pip install -r requirements/test-requirements.txt
+pip install -r requirements/extra-ml-requirements.txt
 pip install -e '.[extras]'  # installs mlflow from current checkout
 pip install -e tests/resources/mlflow-test-plugin # installs `mlflow-test-plugin` that is required for running certain MLflow tests
+
+# Docs dependencies are intentionally not included in the above, due to a known conflict:
+#   doc-min pins jinja2==3.0.3, extra-ml-requirements includes semantic-kernel (jinja2>=3.1).
+# If you need to build docs, use a separate environment and run:
+#   pip install -r requirements/doc-requirements.txt
 ```
 
 You may need to run `conda install cmake` for the test requirements to
